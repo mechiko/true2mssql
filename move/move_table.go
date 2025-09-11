@@ -1,6 +1,8 @@
 package move
 
 import (
+	"fmt"
+
 	"github.com/upper/db/v4"
 )
 
@@ -14,24 +16,19 @@ func (m *move) MoveTableTx(table string) (count int64, err error) {
 }
 
 func (m *move) MoveTable(dst db.Session, table string) (int64, error) {
-	// var record domain.Order
 	var record map[string]interface{}
 	resSrc := m.Src.Collection(table).Find()
 	defer resSrc.Close()
 	resDst := dst.Collection(table)
 	countInsert := int64(0)
 	for resSrc.Next(&record) {
-		// orderIdSrc := order["id"].(int64)
-		// delete(order, "id")
-		// order["id"] = 0
-		// delete(order, "id")
-		err := resDst.InsertReturning(&record)
-		if err != nil {
-			m.Logger().Errorf("insert order to mssql error %s", err.Error())
+		if _, err := resDst.Insert(record); err != nil {
+			return countInsert, fmt.Errorf("insert into %s failed: %w", table, err)
 		}
-		// orderIdDst := order["id"].(int64)
-		// m.OrderMarkCodes[orderIdSrc] = orderIdDst
 		countInsert++
 	}
-	return int64(countInsert), nil
+	if err := resSrc.Err(); err != nil {
+		return countInsert, fmt.Errorf("read from %s failed: %w", table, err)
+	}
+	return countInsert, nil
 }

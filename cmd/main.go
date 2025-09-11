@@ -9,6 +9,7 @@ import (
 	"true2mssql/move"
 	"true2mssql/zaplog"
 
+	"github.com/mechiko/utility"
 	"github.com/upper/db/v4"
 )
 
@@ -61,8 +62,9 @@ func main() {
 	mv := move.New(app, src, dst)
 	err = mv.Clear()
 	if err != nil {
-		errProcessExit("ошибка сброса БД назначения", err)
+		utility.MessageBox("Предупреждение", err.Error())
 	}
+
 	loger.Info("очистка завершена успешно")
 	start := time.Now()
 	for _, table := range tablesMove {
@@ -87,7 +89,7 @@ func main() {
 		}
 		loger.Infof("таблица %s скопировано %d записей за %s", table, count, time.Since(start))
 	}
-	loger.Infof("общее время копирования", time.Since(start))
+	loger.Infof("общее время копирования %s", time.Since(start))
 	// завершаем все логи
 	zl.Shutdown()
 }

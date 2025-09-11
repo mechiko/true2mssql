@@ -4,7 +4,7 @@ shebang := 'pwsh.exe'
 # Variables
 exe_name := "true2mssql"
 mod_name := "true2mssql"
-ld_flags :="-H=windowsgui -s -w -X 'true2mssql/config.Mode=production'"
+ld_flags :="-H=windowsgui -s -w -X true2mssql/config.Mode=production"
 dist := ".dist"
 
 default:

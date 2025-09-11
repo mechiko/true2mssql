@@ -20,10 +20,10 @@ file = 'config.db'
 [src]
 dbname = ''
 driver = 'sqlite'
-file = 'd5d56f79-7825-43a0-b9f9-46abfb4bc887.db'
+file = ''
 
 [dst]
-dbname = 'd5d56f79-7825-43a0-b9f9-46abfb4bc887'
+dbname = ''
 driver = 'mssql'
 file = ''
 user = ''

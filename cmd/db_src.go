@@ -25,12 +25,12 @@ func openDbSrc(app domain.Apper) (src db.Session, err error) {
 func openDbDst(app domain.Apper) (dst db.Session, err error) {
 	opts := app.Options()
 	dbi := &domain.DbInfo{
-		Host:   opts.Src.Host,
-		User:   opts.Src.User,
-		Pass:   opts.Src.Pass,
-		File:   opts.Src.File,
-		Name:   opts.Src.DbName,
-		Driver: opts.Src.Driver,
+		Host:   opts.Dst.Host,
+		User:   opts.Dst.User,
+		Pass:   opts.Dst.Pass,
+		File:   opts.Dst.File,
+		Name:   opts.Dst.DbName,
+		Driver: opts.Dst.Driver,
 		Path:   "",
 	}
 	dst, err = dbi.Connect()
