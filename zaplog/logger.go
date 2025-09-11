@@ -21,7 +21,7 @@ func (z *ZapLog) GetLogger(name string) (*zap.Logger, error) {
 			return nil, fmt.Errorf("%s is not created", name)
 		}
 	} else {
-		return nil, fmt.Errorf("%s not valid", name)
+		return nil, fmt.Errorf("%s not valid (allowed: logger, echo, reductor, true)", name)
 	}
 }
 
@@ -47,7 +47,7 @@ func New(outConfig map[string][]string, debug bool) (*ZapLog, error) {
 	}
 	err := z.init(outConfig, debug)
 	if err != nil {
-		return nil, fmt.Errorf("init zap logger %v", err)
+		return nil, fmt.Errorf("init zap logger %w", err)
 	}
 	return z, nil
 }

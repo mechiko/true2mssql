@@ -17,7 +17,7 @@ func (m *move) MoveBatchTx(table string, fields []string) (count int64, err erro
 
 func makeVals(record map[string]interface{}, flds []string) ([]interface{}, error) {
 	if len(flds) == 0 {
-		return nil, nil
+		return nil, fmt.Errorf("fields must not be empty")
 	}
 	out := make([]interface{}, 0, len(flds))
 	for _, fname := range flds {

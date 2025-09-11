@@ -1,5 +1,5 @@
 @echo off
-setlocal enabledelayedexpansion
+setlocal
 cd /d "%~dp0"
 git init -b main
 if not defined GIT_USER_NAME (
@@ -20,3 +20,4 @@ git remote get-url origin 1>nul 2>nul && (
 ) || (
   git remote add origin git@github.com:mechiko/true2mssql.git
 )
+endlocal & exit /b 0

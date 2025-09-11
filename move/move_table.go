@@ -1,8 +1,6 @@
 package move
 
 import (
-	"time"
-
 	"github.com/upper/db/v4"
 )
 
@@ -16,7 +14,6 @@ func (m *move) MoveTableTx(table string) (count int64, err error) {
 }
 
 func (m *move) MoveTable(dst db.Session, table string) (int64, error) {
-	start := time.Now()
 	// var record domain.Order
 	var record map[string]interface{}
 	resSrc := m.Src.Collection(table).Find()
@@ -36,6 +33,5 @@ func (m *move) MoveTable(dst db.Session, table string) (int64, error) {
 		// m.OrderMarkCodes[orderIdSrc] = orderIdDst
 		countInsert++
 	}
-	m.Logger().Infof("в %s вставлено %d за %s", table, countInsert, time.Since(start))
 	return int64(countInsert), nil
 }

@@ -22,16 +22,17 @@ func openDbSrc(app domain.Apper) (src db.Session, err error) {
 }
 
 // берет из конфига настройки ДБ dst
-func openDbDst(app domain.Apper) (src db.Session, err error) {
+func openDbDst(app domain.Apper) (dst db.Session, err error) {
+	opts := app.Options()
 	dbi := &domain.DbInfo{
-		Host:   app.Options().Dst.Host,
-		User:   app.Options().Dst.User,
-		Pass:   app.Options().Dst.Pass,
-		File:   app.Options().Dst.File,
-		Name:   app.Options().Dst.DbName,
-		Driver: app.Options().Dst.Driver,
+		Host:   opts.Src.Host,
+		User:   opts.Src.User,
+		Pass:   opts.Src.Pass,
+		File:   opts.Src.File,
+		Name:   opts.Src.DbName,
+		Driver: opts.Src.Driver,
 		Path:   "",
 	}
-	src, err = dbi.Connect()
-	return src, err
+	dst, err = dbi.Connect()
+	return dst, err
 }

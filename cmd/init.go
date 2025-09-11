@@ -18,8 +18,12 @@ var home = flag.Bool("home", false, "")
 
 func init() {
 	flag.Parse()
-	fileExe = os.Args[0]
-	var err error
+	exe, err := os.Executable()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Failed to get executable path: %v\n", err)
+		os.Exit(1)
+	}
+	fileExe = exe
 	dir, err = filepath.Abs(filepath.Dir(fileExe))
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Failed to get absolute path: %v\n", err)

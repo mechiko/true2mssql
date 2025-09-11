@@ -1,7 +1,6 @@
 package main
 
 import (
-	_ "embed"
 	"fmt"
 	"path/filepath"
 	"time"
@@ -22,7 +21,7 @@ func main() {
 	var logsOutConfig = map[string][]string{
 		"logger": {"stdout", filepath.Join(cfg.LogPath(), config.Name)},
 	}
-	zl, err := zaplog.New(logsOutConfig, true)
+	zl, err := zaplog.New(logsOutConfig, config.Mode == "development")
 	if err != nil {
 		errMessageExit(nil, "ошибка создания логера", err)
 	}
@@ -55,7 +54,7 @@ func main() {
 	defer src.Close()
 	dst, err := openDbDst(app)
 	if err != nil {
-		errProcessExit("ошибка открытия БД источник", err)
+		errProcessExit("ошибка открытия БД назначения", err)
 	}
 	defer dst.Close()
 	loger.Info("начинаем очистку БД со сбросом автоинкремента")
@@ -67,6 +66,7 @@ func main() {
 	loger.Info("очистка завершена успешно")
 	start := time.Now()
 	for _, table := range tablesMove {
+		loger.Infof("копируем таблицу %s", table)
 		start := time.Now()
 		count, err := mv.MoveTableTx(table)
 		if err != nil {
@@ -75,6 +75,7 @@ func main() {
 		loger.Infof("таблица %s скопировано %d записей за %s", table, count, time.Since(start))
 	}
 	for _, table := range tablesMoveBatch {
+		loger.Infof("копируем batch таблицу %s", table)
 		start := time.Now()
 		fields, exist := tableFields[table]
 		if !exist {
